@@ -2596,7 +2596,7 @@ TEST_F(TableScanTest, remainingFilterEligibility) {
                         .endTableScan()
                         .planNode();
 
-    // A file no earlier scan read; see wasCudfScanUsed().
+    // A file no earlier scan read; see wasCudfDataSourceUsed().
     const auto filePath = TempFilePath::create();
     writeToFile(filePath->getPath(), data);
 
@@ -2660,7 +2660,7 @@ TEST_F(TableScanTest, remainingFilterEligibility) {
                               .endTableScan()
                               .planNode();
 
-    // Files no earlier scan read; see wasCudfScanUsed().
+    // Files no earlier scan read; see wasCudfDataSourceUsed().
     const auto filePaths = makeFilePaths(3);
     for (const auto& filePath : filePaths) {
       writeToFile(filePath->getPath(), data);
@@ -2714,7 +2714,7 @@ TEST_F(TableScanTest, subfieldFilterEligibility) {
                         .endTableScan()
                         .planNode();
 
-    // A file no earlier scan read; see wasCudfScanUsed().
+    // A file no earlier scan read; see wasCudfDataSourceUsed().
     const auto filePath = TempFilePath::create();
     writeToFile(filePath->getPath(), data);
 
@@ -2801,7 +2801,7 @@ TEST_F(TableScanTest, remainingFilterTimestampTimezoneEligibility) {
                         .endTableScan()
                         .planNode();
 
-    // A file no earlier scan read; see wasCudfScanUsed().
+    // A file no earlier scan read; see wasCudfDataSourceUsed().
     const auto filePath = TempFilePath::create();
     writeToFile(filePath->getPath(), data);
 
@@ -2878,7 +2878,7 @@ TEST_F(TableScanTest, remainingFilterCastFromVarcharEligibility) {
                             .endTableScan()
                             .planNode();
 
-        // A file no earlier scan read; see wasCudfScanUsed().
+        // A file no earlier scan read; see wasCudfDataSourceUsed().
         const auto filePath = TempFilePath::create();
         writeToFile(filePath->getPath(), data);
 
@@ -2983,7 +2983,7 @@ TEST_F(TableScanTest, remainingFilterLegacyCastEligibility) {
   // legacy_cast.
   const auto testParity = [&](const core::PlanNodePtr& scanPlan) {
     SCOPED_TRACE(scanPlan->toString(/*detailed=*/true));
-    // Files no earlier scan read; see wasCudfScanUsed().
+    // Files no earlier scan read; see wasCudfDataSourceUsed().
     const auto cpuFilePath = TempFilePath::create();
     writeToFile(cpuFilePath->getPath(), data);
     const auto gpuFilePath = TempFilePath::create();
@@ -3352,7 +3352,7 @@ TEST_F(TableScanTest, queryConfigAloneDisablingCudf) {
   // catalog, which this fixture leaves enabled process-wide.
   const auto run = [&](const core::PlanNodePtr& plan,
                        std::shared_ptr<Task>& task) {
-    // A file no earlier scan read; see wasCudfScanUsed().
+    // A file no earlier scan read; see wasCudfDataSourceUsed().
     const auto filePath = TempFilePath::create();
     writeToFile(filePath->getPath(), data);
     return AssertQueryBuilder(plan)
